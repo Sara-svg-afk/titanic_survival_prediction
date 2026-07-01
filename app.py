@@ -27,36 +27,53 @@ st.set_page_config(page_title="Titanic Survival Predictor", page_icon="🚢", la
 st.markdown(
     """
     <style>
+        .stApp { background: radial-gradient(circle at top left, #14213d 0%, #0b1020 45%, #060811 100%); }
         .block-container { padding-top: 1.2rem; padding-bottom: 2rem; }
         .hero-box {
-            background: linear-gradient(135deg, #0f4c81 0%, #1f6fa5 50%, #3b82f6 100%);
-            border-radius: 20px;
-            padding: 24px 28px;
-            color: white;
-            box-shadow: 0 8px 24px rgba(15, 76, 129, 0.25);
+            background: linear-gradient(135deg, #1e3a5f 0%, #10253f 50%, #0b1528 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            padding: 26px 30px;
+            color: #f2f6ff;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.35);
             margin-bottom: 1.2rem;
         }
-        .hero-title { font-size: 2.25rem; font-weight: 800; margin-bottom: 0.3rem; }
-        .hero-subtitle { font-size: 1rem; color: #ebf5ff; line-height: 1.5; }
+        .hero-title { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.35rem; }
+        .hero-subtitle { font-size: 1rem; color: #cfe3ff; line-height: 1.6; }
         .feature-card {
-            background: #ffffff;
-            border: 1px solid #e5eef9;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 16px;
             padding: 16px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.18);
             margin-bottom: 0.8rem;
         }
-        .feature-title { font-size: 1rem; font-weight: 700; color: #12344d; }
-        .feature-text { font-size: 0.95rem; color: #5b6b7a; margin-top: 0.25rem; }
+        .feature-title { font-size: 1rem; font-weight: 700; color: #ffffff; }
+        .feature-text { font-size: 0.95rem; color: #b8c7da; margin-top: 0.25rem; }
         .stButton > button {
             border-radius: 10px;
-            padding: 0.6rem 1rem;
-            font-weight: 600;
-            background: linear-gradient(90deg, #0f4c81, #2563eb);
+            padding: 0.65rem 1rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4f46e5, #2563eb);
             color: white;
             border: none;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
         }
-        .stButton > button:hover { opacity: 0.95; }
+        .stButton > button:hover { opacity: 0.95; transform: translateY(-1px); }
+        .stTextInput > div > div > input, .stSelectbox > div > div, .stNumberInput > div > div > input {
+            background-color: #111827;
+            color: #f9fafb;
+            border: 1px solid #334155;
+        }
+        .stSidebar > div {
+            background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+        .stMetric { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 10px; }
+        .stAlert, .stSuccess, .stError, .stInfo {
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
     </style>
     """,
     unsafe_allow_html=True,
