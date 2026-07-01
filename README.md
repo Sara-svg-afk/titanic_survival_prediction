@@ -1,18 +1,21 @@
 # Titanic Survival Prediction Project
 
-This project builds a complete machine learning workflow around the Titanic dataset:
+This project showcases a complete end-to-end machine learning workflow using the Titanic dataset. It demonstrates how to collect data, clean it, explore it, train a predictive model, evaluate its performance, and deploy it as an interactive web application with Streamlit.
 
-- Load and clean the data
-- Explore the dataset with visualizations
-- Train and evaluate a predictive model
-- Deploy the model with Streamlit
+## Highlights
 
-## Project structure
+- Data loading and preprocessing with pandas
+- Exploratory data analysis with seaborn and matplotlib
+- Feature engineering for a classification problem
+- Model training, evaluation, and hyperparameter tuning
+- A polished Streamlit dashboard for real-time predictions
 
-- `model_utils.py` contains dataset loading, cleaning, feature engineering, and preprocessing helpers.
-- `train_model.py` trains the model, saves artifacts, and writes evaluation metrics.
-- `app.py` provides a Streamlit web app for interactive predictions.
-- `artifacts/` stores the trained model, metrics, and EDA images.
+## Project Structure
+
+- [model_utils.py](model_utils.py) contains the dataset loading, cleaning, feature engineering, and preprocessing logic.
+- [train_model.py](train_model.py) trains the classification model and saves evaluation artifacts.
+- [app.py](app.py) provides the interactive Streamlit interface.
+- [artifacts/](artifacts/) stores the trained model, evaluation metrics, and EDA plots.
 
 ## Setup
 
@@ -22,14 +25,18 @@ python train_model.py
 streamlit run app.py
 ```
 
-## Model details
+## Model Details
 
-A Random Forest classifier is trained with preprocessing for numeric and categorical features. The training script saves:
+A Random Forest classifier is trained with preprocessing for both numeric and categorical features. The workflow saves:
 
-- the trained model as `artifacts/titanic_model.joblib`
-- evaluation metrics as `artifacts/metrics.json`
-- EDA plots under `artifacts/eda/`
+- the trained model as [artifacts/titanic_model.joblib](artifacts/titanic_model.joblib)
+- evaluation metrics as [artifacts/metrics.json](artifacts/metrics.json)
+- EDA visualizations in [artifacts/eda/](artifacts/eda/)
 
-## Notes
+## Example Use Case
 
-The app accepts passenger details such as class, sex, age, fare, and family size to predict survival probability.
+Users can input passenger details such as class, sex, age, fare, and family size to receive a survival prediction and a probability score.
+
+## Professional Notes
+
+The application is designed as a portfolio-ready example of a data science project that combines modeling, evaluation, and deployment in one workflow.
