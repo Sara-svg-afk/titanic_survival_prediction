@@ -27,17 +27,48 @@ st.set_page_config(page_title="Titanic Survival Predictor", page_icon="🚢", la
 st.markdown(
     """
     <style>
-        .block-container { padding-top: 1.5rem; padding-bottom: 2rem; }
-        .title { font-size: 2.2rem; font-weight: 700; }
-        .subtitle { color: #7a7a7a; font-size: 1.05rem; }
+        .block-container { padding-top: 1.2rem; padding-bottom: 2rem; }
+        .hero-box {
+            background: linear-gradient(135deg, #0f4c81 0%, #1f6fa5 50%, #3b82f6 100%);
+            border-radius: 20px;
+            padding: 24px 28px;
+            color: white;
+            box-shadow: 0 8px 24px rgba(15, 76, 129, 0.25);
+            margin-bottom: 1.2rem;
+        }
+        .hero-title { font-size: 2.25rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .hero-subtitle { font-size: 1rem; color: #ebf5ff; line-height: 1.5; }
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e5eef9;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+            margin-bottom: 0.8rem;
+        }
+        .feature-title { font-size: 1rem; font-weight: 700; color: #12344d; }
+        .feature-text { font-size: 0.95rem; color: #5b6b7a; margin-top: 0.25rem; }
+        .stButton > button {
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #0f4c81, #2563eb);
+            color: white;
+            border: none;
+        }
+        .stButton > button:hover { opacity: 0.95; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="title">🚢 Titanic Survival Predictor</div>', unsafe_allow_html=True)
 st.markdown(
-    '<div class="subtitle">A polished machine learning demo that estimates whether a passenger was likely to survive the Titanic disaster based on profile details.</div>',
+    """
+    <div class="hero-box">
+        <div class="hero-title">🚢 Titanic Survival Predictor</div>
+        <div class="hero-subtitle">A polished machine learning experience that estimates whether a passenger was likely to survive the Titanic disaster using profile-based predictions.</div>
+    </div>
+    """,
     unsafe_allow_html=True,
 )
 
@@ -74,10 +105,24 @@ with col1:
 with col2:
     st.subheader("Prediction Insight")
     st.info("Enter the passenger details on the left to estimate survival likelihood. The model returns both a class prediction and a probability score.")
-    st.markdown("### What the app does")
-    st.write("- Preprocesses categorical and numeric variables")
-    st.write("- Uses a trained tree-based model for classification")
-    st.write("- Returns a human-friendly survival probability")
+    st.markdown("### Why it stands out")
+    st.markdown(
+        """
+        <div class="feature-card">
+            <div class="feature-title">✅ Smart Preprocessing</div>
+            <div class="feature-text">Handles categorical and numeric inputs through a clean, reliable pipeline.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-title">📊 Clear Predictions</div>
+            <div class="feature-text">Provides an interpretable survival outcome along with a confidence-style probability.</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-title">🎯 Portfolio-Friendly Design</div>
+            <div class="feature-text">The interface is built to look modern, polished, and presentation-ready.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 if submitted:
     features = build_input_frame(
